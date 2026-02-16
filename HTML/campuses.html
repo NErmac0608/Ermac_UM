@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="University of Mindanao campuses across Mindanao providing accessible quality education.">
+    <title>Campuses | University of Mindanao</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .campus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--spacing-2xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .campus-card {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            transition: all var(--transition-base);
+        }
+
+        .campus-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .campus-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: var(--color-gray-200);
+        }
+
+        .campus-content {
+            padding: var(--spacing-xl);
+        }
+
+        .campus-badge {
+            display: inline-block;
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-lg);
+            font-weight: 700;
+            font-size: 0.75rem;
+            font-family: var(--font-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .campus-name {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-gray-900);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .campus-location {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--color-gray-600);
+            margin-bottom: var(--spacing-md);
+            font-size: 0.95rem;
+        }
+
+        .campus-description {
+            color: var(--color-gray-600);
+            line-height: 1.7;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .campus-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--color-gray-200);
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--color-gray-500);
+            letter-spacing: 0.05em;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            color: var(--color-gray-900);
+            font-weight: 600;
+        }
+
+        .campus-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        .campus-link {
+            flex: 1;
+            min-width: 120px;
+            padding: var(--spacing-sm) var(--spacing-md);
+            text-align: center;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all var(--transition-base);
+        }
+
+        .primary-link {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .primary-link:hover {
+            background: var(--color-primary-dark);
+        }
+
+        .secondary-link {
+            background: var(--color-gray-100);
+            color: var(--color-gray-900);
+        }
+
+        .secondary-link:hover {
+            background: var(--color-gray-200);
+        }
+
+        .main-campus {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .main-campus .campus-image {
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .main-campus .campus-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .main-campus {
+                grid-template-columns: 1fr;
+            }
+
+            .campus-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .campus-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="site-header">
+        
+        <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <span>+63 (082) 227 5456</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>✉️</span>
+                        <span>Submit Inquiries</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🏆</span>
+                        <span>ISO 9001:2015</span>
+                    </div>
+                </div>
+                <div class="quick-links">
+                    <a href="#">Blackboard Learn</a>
+                    <a href="#">Student Portal</a>
+                    <a href="#">Login</a>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="header-main">
+            <div class="container">
+                <div class="logo-wrapper">
+                    <img src="images/headlogo.jpg" alt="University of Mindanao Logo" class="logo">
+                    <div class="logo-text">
+                        <h1>UNIVERSITY OF MINDANAO</h1>
+                        <p>The University of Mindanao</p>
+                    </div>
+                </div>
+
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="governance.html">Governance</a></li>
+                        <li><a href="colleges.html">Colleges</a></li>
+                        <li><a href="campuses.html" class="active">Campuses</a></li>
+                        <li><a href="#">Admission</a></li>
+                    </ul>
+                    <a href="#" class="cta-button">Enrollment Procedure</a>
+                </nav>
+
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    
+    <main>
+        
+        <section class="hero" style="padding: var(--spacing-2xl) 0;">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Our Campuses</h1>
+                    <p class="hero-subtitle">Bringing quality education closer to communities across Mindanao</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Accessibility</span>
+                    <h2>Education Across Mindanao</h2>
+                    <p>The University of Mindanao operates multiple campuses strategically located throughout Mindanao to provide accessible, quality education to students in various communities. Each campus is equipped with modern facilities and staffed by dedicated faculty and administrators committed to academic excellence.</p>
+                </div>
+            </div>
+        </section>
+
+       
+        <section class="section section-alt">
+            <div class="container">
+                <div class="campus-grid">
+                    <!-- UM Bolton -->
+                    <article class="campus-card main-campus">
+                        <img src="Images/bolton.jpg" alt="Bolton Campus" class="campus-image">
+                        <div class="campus-content">
+                            <span class="campus-badge">Main Campus</span>
+                            <h2 class="campus-name">Bolton Campus</h2>
+                            <div class="campus-location">
+                                <span>📍</span>
+                                <span>Davao City 8000, Davao del Sur, Philippines</span>
+                            </div>
+                            <p class="campus-description">The main campus of the University of Mindanao, located in the heart of Davao City. Home to the majority of our academic programs, administrative offices, and state-of-the-art facilities. The Bolton Campus serves as the flagship location and central hub of the university's operations.</p>
+                            
+                            <div class="campus-info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Contact</span>
+                                    <span class="info-value">+63 (082) 227 5456</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Year Established</span>
+                                    <span class="info-value">1946</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Programs</span>
+                                    <span class="info-value">All Colleges</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Campus Type</span>
+                                    <span class="info-value">Urban Campus</span>
+                                </div>
+                            </div>
+
+                            <div class="campus-actions">
+                                <a href="#" class="campus-link primary-link">Visit Campus</a>
+                                <a href="#" class="campus-link secondary-link">View Map</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Matina Campus -->
+                    <article class="campus-card">
+                        <img src="Images/matina.jpg" alt="Matina Campus" class="campus-image">
+                        <div class="campus-content">
+                            <span class="campus-badge">Major Campus</span>
+                            <h3 class="campus-name">Matina Campus</h3>
+                            <div class="campus-location">
+                                <span>📍</span>
+                                <span>Matina, Davao City</span>
+                            </div>
+                            <p class="campus-description">A major campus facility offering select programs with modern classrooms and laboratories.</p>
+                            
+                            <div class="campus-info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Contact</span>
+                                    <span class="info-value">+63 (082) 305 0645</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Programs</span>
+                                    <span class="info-value">Select Programs</span>
+                                </div>
+                            </div>
+
+                            <div class="campus-actions">
+                                <a href="#" class="campus-link primary-link">Learn More</a>
+                                <a href="#" class="campus-link secondary-link">Contact</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- UM Tagum -->
+                    <article class="campus-card">
+                        <img src="Images/tagum.jpg" alt="UM Tagum" class="campus-image">
+                        <div class="campus-content">
+                            <span class="campus-badge">Branch Campus</span>
+                            <h3 class="campus-name">UM Tagum</h3>
+                            <div class="campus-location">
+                                <span>📍</span>
+                                <span>Tagum City, Davao del Norte</span>
+                            </div>
+                            <p class="campus-description">Serving the educational needs of students in Tagum City and surrounding areas in Davao del Norte.</p>
+                            
+                            <div class="campus-info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Location</span>
+                                    <span class="info-value">Tagum City</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Province</span>
+                                    <span class="info-value">Davao del Norte</span>
+                                </div>
+                            </div>
+
+                            <div class="campus-actions">
+                                <a href="#" class="campus-link primary-link">Learn More</a>
+                                <a href="#" class="campus-link secondary-link">Contact</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- UM Panabo -->
+                    <article class="campus-card">
+                        <img src="Images/panabo.jpg" alt="UM Panabo" class="campus-image">
+                        <div class="campus-content">
+                            <span class="campus-badge">Branch Campus</span>
+                            <h3 class="campus-name">UM Panabo</h3>
+                            <div class="campus-location">
+                                <span>📍</span>
+                                <span>Panabo City, Davao del Norte</span>
+                            </div>
+                            <p class="campus-description">Providing accessible higher education to the communities in Panabo City and nearby municipalities.</p>
+                            
+                            <div class="campus-info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Location</span>
+                                    <span class="info-value">Panabo City</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Province</span>
+                                    <span class="info-value">Davao del Norte</span>
+                                </div>
+                            </div>
+
+                            <div class="campus-actions">
+                                <a href="#" class="campus-link primary-link">Learn More</a>
+                                <a href="#" class="campus-link secondary-link">Contact</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- UM Penaplata -->
+                    <article class="campus-card">
+                        <img src="Images/penaplata.jpg" alt="UM Penaplata" class="campus-image">
+                        <div class="campus-content">
+                            <span class="campus-badge">Branch Campus</span>
+                            <h3 class="campus-name">UM Penaplata</h3>
+                            <div class="campus-location">
+                                <span>📍</span>
+                                <span>Penaplata, Island Garden City of Samal</span>
+                            </div>
+                            <p class="campus-description">Extending quality education to the island communities of Samal.</p>
+                            
+                            <div class="campus-info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Location</span>
+                                    <span class="info-value">Penaplata</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Area</span>
+                                    <span class="info-value">Island Garden City of Samal</span>
+                                </div>
+                            </div>
+
+                            <div class="campus-actions">
+                                <a href="#" class="campus-link primary-link">Learn More</a>
+                                <a href="#" class="campus-link secondary-link">Contact</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- UM Digos -->
+                    <article class="campus-card">
+                        <img src="Images/digos.jpg" alt="UM Digos" class="campus-image">
+                        <div class="campus-content">
+                            <span class="campus-badge">Branch Campus</span>
+                            <h3 class="campus-name">UM Digos</h3>
+                            <div class="campus-location">
+                                <span>📍</span>
+                                <span>Digos City, Davao del Sur</span>
+                            </div>
+                            <p class="campus-description">Serving students in Digos City and the broader Davao del Sur region.</p>
+                            
+                            <div class="campus-info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Location</span>
+                                    <span class="info-value">Digos City</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Province</span>
+                                    <span class="info-value">Davao del Sur</span>
+                                </div>
+                            </div>
+
+                            <div class="campus-actions">
+                                <a href="#" class="campus-link primary-link">Learn More</a>
+                                <a href="#" class="campus-link secondary-link">Contact</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- UM Bansalan -->
+                    <article class="campus-card">
+                        <img src="Images/bansalan.jpg" alt="UM Bansalan" class="campus-image">
+                        <div class="campus-content">
+                            <span class="campus-badge">Branch Campus</span>
+                            <h3 class="campus-name">UM Bansalan</h3>
+                            <div class="campus-location">
+                                <span>📍</span>
+                                <span>Bansalan, Davao del Sur</span>
+                            </div>
+                            <p class="campus-description">Bringing quality higher education to the municipality of Bansalan and surrounding areas.</p>
+                            
+                            <div class="campus-info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Location</span>
+                                    <span class="info-value">Bansalan</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Province</span>
+                                    <span class="info-value">Davao del Sur</span>
+                                </div>
+                            </div>
+
+                            <div class="campus-actions">
+                                <a href="#" class="campus-link primary-link">Learn More</a>
+                                <a href="#" class="campus-link secondary-link">Contact</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+       
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Facilities</span>
+                    <h2>Campus Features</h2>
+                    <p>All our campuses are equipped with modern facilities designed to support effective learning and student development.</p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Modern Classrooms</h3>
+                            <p class="card-description">Air-conditioned, technology-enabled classrooms designed for interactive learning.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Libraries</h3>
+                            <p class="card-description">Well-stocked libraries with digital resources and study areas.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Laboratories</h3>
+                            <p class="card-description">Specialized laboratories for science, engineering, and computer studies.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Sports Facilities</h3>
+                            <p class="card-description">Athletic facilities including courts, fields, and fitness centers.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Student Services</h3>
+                            <p class="card-description">Comprehensive student support services including counseling and career guidance.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Cafeterias</h3>
+                            <p class="card-description">Modern food service facilities offering nutritious and affordable meals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-section">
+                    <img src="Images/um_logo.jpeg" alt="UM Logo" class="footer-logo">
+                    <p class="footer-description">Davao City 8000, Davao del Sur, Philippines</p>
+                    <p class="footer-description">+63 (082) 227 5456 - Bolton Campus<br>+63 (082) 305 0645 - Matina Campus</p>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">f</a>
+                        <a href="#" class="social-link" aria-label="Twitter">t</a>
+                        <a href="#" class="social-link" aria-label="Instagram">i</a>
+                        <a href="#" class="social-link" aria-label="YouTube">y</a>
+                        <a href="#" class="social-link" aria-label="TikTok">tt</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Links</h3>
+                    <ul>
+                        <li><a href="#">News and Events</a></li>
+                        <li><a href="#">Awards</a></li>
+                        <li><a href="#">Legion of Topnotchers</a></li>
+                        <li><a href="colleges.html">Colleges</a></li>
+                        <li><a href="#">Vision Mission Values</a></li>
+                        <li><a href="#">Corporate Documents</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Branches</h3>
+                    <ul>
+                        <li><a href="campuses.html">Tagum</a></li>
+                        <li><a href="campuses.html">Panabo</a></li>
+                        <li><a href="campuses.html">Penaplata</a></li>
+                        <li><a href="campuses.html">Digos</a></li>
+                        <li><a href="campuses.html">Bansalan</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Governance</h3>
+                    <ul>
+                        <li><a href="board_of_trustees.html">Board of Trustees</a></li>
+                        <li><a href="policies.html">Policies</a></li>
+                        <li><a href="annual_report.html">Annual Report</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="container">
+                    <p>&copy; 2026 University of Mindanao. All rights reserved.</p>
+                    <div>
+                        <img src="Images/dp.jpg" alt="Data Privacy Seal" style="height: 60px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mainNav = document.querySelector('.main-nav');
+
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!mainNav.contains(e.target) && !menuToggle.contains(e.target)) {
+                mainNav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

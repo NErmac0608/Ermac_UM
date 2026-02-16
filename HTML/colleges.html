@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the diverse colleges and academic programs at the University of Mindanao.">
+    <title>Colleges | University of Mindanao</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .college-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .college-card {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-base);
+            border: 3px solid transparent;
+        }
+
+        .college-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-primary);
+        }
+
+        .college-logo {
+            width: 100%;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--color-gray-100) 0%, var(--color-gray-200) 100%);
+            padding: var(--spacing-md);
+            overflow: hidden;
+        }
+
+        .college-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .college-content {
+            padding: var(--spacing-xl);
+        }
+
+        .college-code {
+            display: inline-block;
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: var(--font-accent);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .college-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-gray-900);
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.3;
+        }
+
+        .college-full-name {
+            font-size: 0.95rem;
+            color: var(--color-gray-600);
+            margin-bottom: var(--spacing-md);
+            font-style: italic;
+        }
+
+        .college-description {
+            font-size: 0.95rem;
+            color: var(--color-gray-600);
+            line-height: 1.7;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .college-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all var(--transition-base);
+        }
+
+        .college-link:hover {
+            gap: var(--spacing-sm);
+        }
+    </style>
+</head>
+<body>
+   
+    <header class="site-header">
+        
+        <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <span>+63 (082) 227 5456</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>✉️</span>
+                        <span>Submit Inquiries</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🏆</span>
+                        <span>ISO 9001:2015</span>
+                    </div>
+                </div>
+                <div class="quick-links">
+                    <a href="#">Blackboard Learn</a>
+                    <a href="#">Student Portal</a>
+                    <a href="#">Login</a>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="header-main">
+            <div class="container">
+                <div class="logo-wrapper">
+                    <img src="Images/headlogo.jpg" alt="University of Mindanao Logo" class="logo">
+                    <div class="logo-text">
+                        <h1>UNIVERSITY OF MINDANAO</h1>
+                        <p>The University of Mindanao</p>
+                    </div>
+                </div>
+
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="governance.html">Governance</a></li>
+                        <li><a href="colleges.html" class="active">Colleges</a></li>
+                        <li><a href="campuses.html">Campuses</a></li>
+                        <li><a href="#">Admission</a></li>
+                    </ul>
+                    <a href="#" class="cta-button">Enrollment Procedure</a>
+                </nav>
+
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    
+    <main>
+        
+        <section class="hero" style="padding: var(--spacing-2xl) 0;">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Academic Departments</h1>
+                    <p class="hero-subtitle">Explore our diverse colleges offering quality education across multiple disciplines</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Academic Excellence</span>
+                    <h2>Our Colleges</h2>
+                    <p>The University of Mindanao comprises multiple colleges, each dedicated to providing quality education in specific fields of study. Our academic departments are equipped with modern facilities, experienced faculty, and comprehensive programs designed to prepare students for successful careers and meaningful contributions to society.</p>
+                </div>
+            </div>
+        </section>
+
+       
+        <section class="section section-alt">
+            <div class="container">
+                <div class="college-grid">
+                    <!-- Professional Schools -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/ps.jpg" alt="Professional Schools">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">PS</span>
+                            <h3 class="college-name">Professional Schools</h3>
+                            <p class="college-full-name">Graduate and Professional Studies</p>
+                            <p class="college-description">Offers advanced degree programs for professionals seeking to enhance their knowledge and skills in specialized fields.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+
+                    <!-- College of Legal Education -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/cle.jpg" alt="College of Legal Education">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">CLE</span>
+                            <h3 class="college-name">CLE</h3>
+                            <p class="college-full-name">College of Legal Education</p>
+                            <p class="college-description">Provides comprehensive legal education preparing students for careers in law, judiciary, and legal practice.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+
+                    <!-- College of Accounting Education -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/cae.jpg" alt="College of Accounting Education">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">CAE</span>
+                            <h3 class="college-name">CAE</h3>
+                            <p class="college-full-name">College of Accounting Education</p>
+                            <p class="college-description">Develops competent accountants and financial professionals through rigorous academic training and practical experience.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+
+                    <!-- College of Architecture and Fine Arts Education -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/cafae.jpg" alt="College of Architecture and Fine Arts Education">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">CAFAE</span>
+                            <h3 class="college-name">CAFAE</h3>
+                            <p class="college-full-name">College of Architecture and Fine Arts Education</p>
+                            <p class="college-description">Nurtures creative talents in architecture, design, and fine arts through innovative curriculum and hands-on projects.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+
+                    <!-- College of Arts and Sciences Education -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/case.jpg" alt="College of Arts and Sciences Education">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">CASE</span>
+                            <h3 class="college-name">CASE</h3>
+                            <p class="college-full-name">College of Arts and Sciences Education</p>
+                            <p class="college-description">Offers diverse liberal arts and sciences programs fostering critical thinking and holistic development.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+
+                    <!-- College of Business Administration Education -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/cbae.jpg" alt="College of Business Administration Education">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">CBAE</span>
+                            <h3 class="college-name">CBAE</h3>
+                            <p class="college-full-name">College of Business Administration Education</p>
+                            <p class="college-description">Prepares future business leaders and entrepreneurs through comprehensive business education and management training.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+
+                    <!-- College of Criminal Justice Education -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/ccje.jpg" alt="College of Criminal Justice Education">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">CCJE</span>
+                            <h3 class="college-name">CCJE</h3>
+                            <p class="college-full-name">College of Criminal Justice Education</p>
+                            <p class="college-description">Trains law enforcement professionals and criminologists committed to justice and public safety.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+
+                    <!-- College of Engineering Education -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/cee.jpg" alt="College of Engineering Education">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">CEE</span>
+                            <h3 class="college-name">CEE</h3>
+                            <p class="college-full-name">College of Engineering Education</p>
+                            <p class="college-description">Produces competent engineers equipped with technical skills and innovative thinking for various engineering fields.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+
+                    <!-- College of Hospitality Education -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/che.jpg" alt="College of Hospitality Education">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">CHE</span>
+                            <h3 class="college-name">CHE</h3>
+                            <p class="college-full-name">College of Hospitality Education</p>
+                            <p class="college-description">Develops hospitality professionals skilled in tourism, hotel management, and culinary arts.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+
+                    <!-- College of Health Sciences Education -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/chse.jpg" alt="College of Health Sciences Education">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">CHSE</span>
+                            <h3 class="college-name">CHSE</h3>
+                            <p class="college-full-name">College of Health Sciences Education</p>
+                            <p class="college-description">Trains healthcare professionals in nursing, pharmacy, medical technology, and allied health fields.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+
+                    <!-- College of Teacher Education -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/cte.jpg" alt="College of Teacher Education">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">CTE</span>
+                            <h3 class="college-name">CTE</h3>
+                            <p class="college-full-name">College of Teacher Education</p>
+                            <p class="college-description">Prepares competent and passionate educators dedicated to shaping future generations.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+
+                    <!-- Technical School -->
+                    <article class="college-card">
+                        <div class="college-logo">
+                            <img src="Images/cte.jpg" alt="Technical School">
+                        </div>
+                        <div class="college-content">
+                            <span class="college-code">TS</span>
+                            <h3 class="college-name">TS</h3>
+                            <p class="college-full-name">Technical School</p>
+                            <p class="college-description">Provides technical and vocational education for students pursuing skilled trades and technical careers.</p>
+                            <a href="#" class="college-link">Learn More →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Programs</span>
+                    <h2>Comprehensive Academic Offerings</h2>
+                    <p>Our colleges offer a wide range of undergraduate, graduate, and professional programs designed to meet the diverse needs and interests of our students.</p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Undergraduate Programs</h3>
+                            <p class="card-description">Bachelor's degree programs across various disciplines with comprehensive curriculum and hands-on learning.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Graduate Programs</h3>
+                            <p class="card-description">Master's and doctoral programs for advanced study and professional development.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Technical Programs</h3>
+                            <p class="card-description">Vocational and technical training programs leading to certification and employment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-section">
+                    <img src="Images/um_logo.jpeg" alt="UM Logo" class="footer-logo">
+                    <p class="footer-description">Davao City 8000, Davao del Sur, Philippines</p>
+                    <p class="footer-description">+63 (082) 227 5456 - Bolton Campus<br>+63 (082) 305 0645 - Matina Campus</p>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">f</a>
+                        <a href="#" class="social-link" aria-label="Twitter">t</a>
+                        <a href="#" class="social-link" aria-label="Instagram">i</a>
+                        <a href="#" class="social-link" aria-label="YouTube">y</a>
+                        <a href="#" class="social-link" aria-label="TikTok">tt</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Links</h3>
+                    <ul>
+                        <li><a href="#">News and Events</a></li>
+                        <li><a href="#">Awards</a></li>
+                        <li><a href="#">Legion of Topnotchers</a></li>
+                        <li><a href="colleges.html">Colleges</a></li>
+                        <li><a href="#">Vision Mission Values</a></li>
+                        <li><a href="#">Corporate Documents</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Branches</h3>
+                    <ul>
+                        <li><a href="campuses.html">Tagum</a></li>
+                        <li><a href="campuses.html">Panabo</a></li>
+                        <li><a href="campuses.html">Penaplata</a></li>
+                        <li><a href="campuses.html">Digos</a></li>
+                        <li><a href="campuses.html">Bansalan</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Governance</h3>
+                    <ul>
+                        <li><a href="board_of_trustees.html">Board of Trustees</a></li>
+                        <li><a href="policies.html">Policies</a></li>
+                        <li><a href="annual_report.html">Annual Report</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="container">
+                    <p>&copy; 2026 University of Mindanao. All rights reserved.</p>
+                    <div>
+                        <img src="Images/dp.jpg" alt="Data Privacy Seal" style="height: 60px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
